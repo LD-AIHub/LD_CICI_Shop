@@ -45,7 +45,7 @@ npm run typecheck
 
 ## 数据库
 
-`files/db/` 下按序执行：`0001_schema.sql`（23 张表、触发器、视图、RLS）→ `0002_seed_catalog.sql` → `0003_seed_products.sql`。`0001_schema.sql` 为仓库恢复时重建的版本，尚未在真实 PostgreSQL 上执行验证。
+`files/db/` 下按序执行：`0001_schema.sql`（23 张表、触发器、视图、RLS）→ `0002_seed_catalog.sql` → `0003_seed_products.sql`。`0001_schema.sql` 为仓库恢复时重建的版本，已在 PostgreSQL 19 上按序执行验证：23 张表、10 个触发器、3 个视图和 RLS 策略均创建成功，183 件商品、373 条规格与目录数据逐条一致。该脚本面向 Supabase；在普通 PostgreSQL 上执行前，需先提供 `auth.users` 表和 `auth.uid()` 函数。
 
 ## 目录
 
